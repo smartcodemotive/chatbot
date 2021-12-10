@@ -33,7 +33,11 @@ def reply():
     req_msg = request.form['msg']
 #将语句使用结巴分词进行分词
     req_msg=" ".join(jieba.cut(req_msg))
+
     #调用decode_line对生成回答信息
+
+
+
     res_msg = execute.predict(req_msg)
     #将unk值的词用微笑符号袋贴
     res_msg = res_msg.replace('_UNK', '^_^')

@@ -90,10 +90,13 @@ def train():
 
         sys.stdout.flush()
 def predict(sentence):
+
     checkpoint_dir = gConfig['model_data']
     seq2seqModel.checkpoint.restore(tf.train.latest_checkpoint(checkpoint_dir))
+
     sentence = preprocess_sentence(sentence)
     inputs = [input_token.word_index.get(i,3) for i in sentence.split(' ')]
+
     inputs = tf.keras.preprocessing.sequence.pad_sequences([inputs],maxlen=max_length_inp,padding='post')
     inputs = tf.convert_to_tensor(inputs)
 
@@ -109,7 +112,6 @@ def predict(sentence):
         predictions, dec_hidden, attention_weights = seq2seqModel.decoder(dec_input, dec_hidden, enc_out)
 
         predicted_id = tf.argmax(predictions[0]).numpy()
-
 
         if target_token.index_word[predicted_id] == 'end':
             break
