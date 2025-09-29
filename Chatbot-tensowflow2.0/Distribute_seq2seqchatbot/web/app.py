@@ -8,6 +8,8 @@ from flask import Flask, render_template, request,jsonify
 import time
 import threading
 import jieba
+import utils.transport
+import utils.session
 """
 定义心跳检测函数
 """
